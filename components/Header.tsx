@@ -7,8 +7,6 @@ import { usePathname } from 'next/navigation';
 
 const navItems = [
   { label: 'Dashboard', href: '/dashboard' },
-  { label: 'Practice', href: '/dashboard/interview/new' },
-  { label: 'History', href: '/dashboard' },
 ];
 
 export default function Header() {

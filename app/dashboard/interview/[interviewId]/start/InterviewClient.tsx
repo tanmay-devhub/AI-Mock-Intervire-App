@@ -70,6 +70,7 @@ export default function InterviewClient({ mockId, jobPosition, questions }: Prop
   const [submitted, setSubmitted] = useState<Record<number, boolean>>({});
   const [finishing, setFinishing] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [showStopConfirm, setShowStopConfirm] = useState(false);
 
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
 
@@ -231,12 +232,11 @@ export default function InterviewClient({ mockId, jobPosition, questions }: Prop
           </div>
 
           <button
-            onClick={handleFinish}
-            disabled={answeredCount === 0}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-outline-variant text-on-surface-variant text-xs font-medium hover:bg-surface-container-low transition-colors disabled:opacity-40"
+            onClick={() => { if (isRecording) stopRecording(); setShowStopConfirm(true); }}
+            className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition-colors"
           >
             <X className="h-3.5 w-3.5" />
-            Save &amp; Exit
+            Stop Interview
           </button>
         </div>
       </div>
@@ -287,7 +287,7 @@ export default function InterviewClient({ mockId, jobPosition, questions }: Prop
           {/* STAR tip */}
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-2.5 text-sm text-amber-800">
             <Lightbulb className="h-4 w-4 mt-0.5 flex-shrink-0 text-amber-600" />
-            <span><strong>Tip:</strong> Use the STAR method — Situation, Task, Action, Result — for behavioural questions.</span>
+            <span><strong>Tip:</strong> Use the STAR method: Situation, Task, Action, Result for behavioural questions.</span>
           </div>
         </div>
 
@@ -369,6 +369,35 @@ export default function InterviewClient({ mockId, jobPosition, questions }: Prop
           </div>
         </div>
       </div>
+
+      {/* Stop Interview confirmation overlay */}
+      {showStopConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
+          <div className="bg-surface-bright rounded-2xl border border-outline-variant shadow-2xl p-6 w-full max-w-sm text-center">
+            <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+              <X className="h-6 w-6 text-red-600" />
+            </div>
+            <h3 className="font-bold text-on-surface text-lg mb-1">Stop Interview?</h3>
+            <p className="text-on-surface-variant text-sm mb-6">
+              Your saved answers will be kept. You can review feedback for answered questions or retake the interview later.
+            </p>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowStopConfirm(false)}
+                className="flex-1 py-2.5 rounded-xl border border-outline-variant text-on-surface text-sm font-semibold hover:bg-surface-container-low transition-colors"
+              >
+                Keep Going
+              </button>
+              <button
+                onClick={() => router.push('/dashboard')}
+                className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors"
+              >
+                Stop & Exit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Bottom sticky action bar */}
       <div className="sticky bottom-0 bg-surface-container-lowest border-t border-outline-variant mt-6 px-4 py-4 -mx-4 flex items-center justify-between gap-3 flex-wrap">

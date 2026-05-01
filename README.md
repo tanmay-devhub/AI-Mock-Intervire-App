@@ -6,7 +6,16 @@ A full-stack AI-powered mock interview application built with Next.js 16, Clerk,
 
 ## Changelog
 
-### v1.1 — Warm Frontend Redesign (current)
+### v1.2 — UI Cleanup & Interview Controls (current)
+
+- Added **Stop Interview** button on the live interview screen with a confirmation dialog before exiting
+- Cleaned up landing page navbar: removed unnecessary links and "Get Started" button, kept Sign In only
+- Stripped testimonials, pricing section, and footer from the landing page
+- Fixed duplicate close button in the Create Interview modal
+- Replaced all em dashes in displayed text with punctuation throughout the app
+- Corrected `proxy.ts` convention for Next.js 16 (middleware file naming changed in this version)
+
+### v1.1 — Warm Frontend Redesign
 
 - Complete UI overhaul using the **"Warm Modernism"** design system (cream/amber/orange palette, Plus Jakarta Sans font)
 - New landing page: hero, features, how-it-works, testimonials, pricing (Basic / Pro), dark footer, mobile bottom nav

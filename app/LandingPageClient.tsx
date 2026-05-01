@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Brain, Sparkles, Mic, Star, ArrowRight, CheckCircle, Shield, Zap, BarChart3, Bell, Home, Clock, User } from 'lucide-react';
+import { Brain, Sparkles, Mic, Star, ArrowRight, CheckCircle, Shield, Zap, Home, Clock, User } from 'lucide-react';
 
 export default function LandingPageClient() {
   return (
@@ -11,29 +11,12 @@ export default function LandingPageClient() {
         <div className="flex items-center gap-2">
           <span className="text-2xl font-extrabold tracking-tighter text-amber-600">PrepAI</span>
         </div>
-        <div className="hidden md:flex items-center gap-1">
-          {['Dashboard', 'Practice', 'Interviews', 'Resources'].map((item) => (
-            <a
-              key={item}
-              href="#"
-              className="px-4 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors"
-            >
-              {item}
-            </a>
-          ))}
-        </div>
         <div className="flex items-center gap-3">
           <Link
             href="/sign-in"
             className="px-4 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors"
           >
             Sign In
-          </Link>
-          <Link
-            href="/sign-up"
-            className="btn-gradient px-5 py-2 rounded-xl text-sm font-semibold text-white transition-all"
-          >
-            Get Started
           </Link>
         </div>
       </nav>
@@ -57,7 +40,7 @@ export default function LandingPageClient() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
               Ace Your Next Interview{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">
-                — Powered by AI
+                Powered by AI
               </span>
             </h1>
             <p className="text-lg text-white/70 mb-8 leading-relaxed max-w-lg">
@@ -218,151 +201,6 @@ export default function LandingPageClient() {
           </div>
         </div>
       </section>
-
-      {/* Testimonials */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <h2 className="text-3xl font-bold text-center text-on-surface mb-12">What our users say</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              name: 'Priya S.',
-              role: 'Software Engineer at Google',
-              quote: 'PrepAI helped me nail my system design interviews. The AI feedback was incredibly detailed and actionable.',
-              rating: 5,
-            },
-            {
-              name: 'Marcus T.',
-              role: 'Frontend Developer',
-              quote: 'I practiced 3 sessions before my big interview. Got the job! The voice recording feature is seamless.',
-              rating: 5,
-            },
-            {
-              name: 'Anika R.',
-              role: 'Product Manager',
-              quote: 'The behavioral question coaching from Gemini AI is fantastic. Helped me structure my STAR answers perfectly.',
-              rating: 5,
-            },
-          ].map((t) => (
-            <div
-              key={t.name}
-              className="card-lift bg-surface-container-lowest rounded-2xl border border-outline-variant p-6"
-            >
-              <div className="flex gap-1 mb-3">
-                {Array.from({ length: t.rating }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-              <p className="text-on-surface text-sm leading-relaxed mb-4">&ldquo;{t.quote}&rdquo;</p>
-              <div>
-                <div className="font-semibold text-on-surface text-sm">{t.name}</div>
-                <div className="text-on-surface-variant text-xs">{t.role}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section className="bg-surface-container-low py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-on-surface mb-3">Simple Pricing</h2>
-          <p className="text-center text-on-surface-variant mb-12">Start free, upgrade when you need more.</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Basic */}
-            <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant p-8">
-              <div className="text-on-surface-variant text-sm font-semibold uppercase tracking-wide mb-2">Basic</div>
-              <div className="text-4xl font-extrabold text-on-surface mb-1">$0</div>
-              <div className="text-on-surface-variant text-sm mb-6">Forever free</div>
-              <ul className="space-y-3 mb-8">
-                {['3 interview sessions/month', '5 questions per session', 'Voice recording', 'AI feedback & rating'].map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm text-on-surface">
-                    <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/sign-up"
-                className="block w-full text-center py-3 rounded-xl border border-outline text-on-surface font-semibold hover:bg-surface-container-low transition-colors"
-              >
-                Get Started Free
-              </Link>
-            </div>
-            {/* Pro */}
-            <div className="bg-surface-container-lowest rounded-2xl border-2 border-amber-500 p-8 relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span className="btn-gradient text-white text-xs font-bold px-4 py-1 rounded-full">Most Popular</span>
-              </div>
-              <div className="text-amber-700 text-sm font-semibold uppercase tracking-wide mb-2">Pro</div>
-              <div className="text-4xl font-extrabold text-on-surface mb-1">$9</div>
-              <div className="text-on-surface-variant text-sm mb-6">per month</div>
-              <ul className="space-y-3 mb-8">
-                {['Unlimited interview sessions', '10 questions per session', 'Voice recording + playback', 'Priority AI feedback', 'Export PDF reports', 'Interview history & analytics'].map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm text-on-surface">
-                    <CheckCircle className="h-4 w-4 text-amber-600 flex-shrink-0" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/sign-up"
-                className="btn-gradient block w-full text-center py-3 rounded-xl text-white font-semibold"
-              >
-                Start Pro Trial
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-inverse-surface text-inverse-on-surface">
-        <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <div className="text-2xl font-extrabold tracking-tighter text-amber-400 mb-3">PrepAI</div>
-            <p className="text-sm text-white/60 leading-relaxed">
-              AI-powered mock interview preparation to help you land your dream job.
-            </p>
-          </div>
-          {/* Product */}
-          <div>
-            <div className="text-sm font-semibold text-white/80 mb-3 uppercase tracking-wide">Product</div>
-            <ul className="space-y-2 text-sm text-white/50">
-              {['Dashboard', 'Practice Sessions', 'AI Feedback', 'Progress Tracking'].map((l) => (
-                <li key={l}><a href="#" className="hover:text-white/80 transition-colors">{l}</a></li>
-              ))}
-            </ul>
-          </div>
-          {/* Company */}
-          <div>
-            <div className="text-sm font-semibold text-white/80 mb-3 uppercase tracking-wide">Company</div>
-            <ul className="space-y-2 text-sm text-white/50">
-              {['About', 'Blog', 'Privacy Policy', 'Terms of Service'].map((l) => (
-                <li key={l}><a href="#" className="hover:text-white/80 transition-colors">{l}</a></li>
-              ))}
-            </ul>
-          </div>
-          {/* Newsletter */}
-          <div>
-            <div className="text-sm font-semibold text-white/80 mb-3 uppercase tracking-wide">Stay Updated</div>
-            <p className="text-sm text-white/50 mb-3">Get tips and updates on AI interview prep.</p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder="you@email.com"
-                className="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-400"
-              />
-              <button className="btn-gradient px-3 py-2 rounded-lg text-white text-sm font-semibold">
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-white/10 py-5 text-center text-white/30 text-sm">
-          &copy; 2026 PrepAI. Built with Next.js, Clerk, Drizzle ORM &amp; Google Gemini AI.
-        </div>
-      </footer>
 
       {/* Mobile bottom nav */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant z-50">

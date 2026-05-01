@@ -54,5 +54,9 @@ CLAUDE.md
 AGENTS.md
 .claude/
 
-# Local design assets — not for collaborators
+# Local design assets and docs — not for collaborators
 Warm-frontend-design/
+PrepAI-Roadmap.html
+
+# Stale files — auto-generated
+package-lock.json

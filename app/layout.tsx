@@ -10,7 +10,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'PrepAI — AI Mock Interview',
+  title: 'PrepAI: AI Mock Interview',
   description: 'Practice interviews with AI-powered feedback from Google Gemini',
 };
 

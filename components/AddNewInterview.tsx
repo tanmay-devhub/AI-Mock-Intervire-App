@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Briefcase, Code2, Clock, Sparkles, X, Plus, Loader2 } from 'lucide-react';
+import { Briefcase, Code2, Clock, Sparkles, Plus, Loader2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -88,12 +88,6 @@ export default function AddNewInterview() {
                 <p className="text-xs text-on-surface-variant">Tell us about the role</p>
               </div>
             </div>
-            <button
-              onClick={() => setOpen(false)}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
 
           {/* Step indicator */}

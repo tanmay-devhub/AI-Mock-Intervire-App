@@ -87,7 +87,7 @@ export default async function InterviewDetailPage({ params }: PageProps) {
             <ul className="space-y-2.5 text-sm text-amber-800">
               {[
                 'Enable your webcam and microphone when prompted.',
-                'You will be asked 5 questions — answer each one carefully.',
+                'You will be asked 5 questions. Answer each one carefully.',
                 'Click Record Answer to start recording via speech-to-text.',
                 'Your answers are saved and evaluated by Gemini AI after submission.',
                 'You can re-record an answer before moving to the next question.',
@@ -121,7 +121,7 @@ export default async function InterviewDetailPage({ params }: PageProps) {
               <span className="font-semibold text-sm">Privacy First</span>
             </div>
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Your webcam feed is shown locally only — it is <strong>never recorded or stored</strong> on our servers. Your answers are processed securely by Gemini AI.
+              Your webcam feed is shown locally only. It is <strong>never recorded or stored</strong> on our servers. Your answers are processed securely by Gemini AI.
             </p>
           </div>
 
